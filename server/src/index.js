@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
 import { typeDefs } from "./schema/typeDefs.js";
@@ -5,7 +8,6 @@ import { resolvers } from "./resolvers/index.js";
 import { connectDB } from "./db/connection.js";
 
 const startServer = async () => {
-  console.clear()
   await connectDB();
 
   const server = new ApolloServer({
@@ -14,14 +16,14 @@ const startServer = async () => {
   });
 
   const { url } = await startStandaloneServer(server, {
-    listen: { port: 4000 },
+    listen: { port: process.env.PORT || 4000 },
     cors: {
-      origin: "http://localhost:3000", // Next.js frontend
-      credentials: true, // allow cookies/auth headers
+      origin: process.env.FRONTEND_ORIGIN,
+      credentials: true,
     },
   });
 
-  console.log(`🚀 Server ready at: ${url}`);
+  console.log(`Server ready at: ${url}`);
 };
 
 startServer();

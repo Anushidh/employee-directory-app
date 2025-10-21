@@ -11,9 +11,9 @@ export const connectDB = async () => {
   try {
     await client.connect();
     db = client.db("employee_directory");
-    console.log("✅ Connected to MongoDB");
+    console.log("Connected to MongoDB");
   } catch (error) {
-    console.error("❌ MongoDB Connection Error:", error);
+    console.error("MongoDB Connection Error:", error);
     process.exit(1);
   }
 };
